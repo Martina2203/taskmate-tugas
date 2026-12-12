@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate - Pengelolaan Tugas Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- HALAMAN LOGIN TASKMATE -->
+<section id="authSection" class="auth-section">
+    <div class="auth-card">
+        <h1>TaskMate</h1>
+        <p>Kelola tugas kuliahmu dengan lebih mudah 💙</p>
+
+        <div id="authMessage"></div>
+
+        <form id="loginForm">
+            <h2>Selamat Datang!</h2>
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Masukkan email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+
+            <button type="submit">Login</button>
+            <p>Belum punya akun?
+                <a href="#" id="showRegister">Daftar sekarang</a>
+            </p>
+        </form>
+
+        <form id="registerForm" hidden>
+            <h2>Buat Akun Baru</h2>
+            <label>Email</label>
+            <input type="email" id="registerEmail" placeholder="Masukkan email" required>
+
+            <label>Password</label>
+            <input type="password" id="registerPassword" placeholder="Minimal 6 karakter" minlength="6" required>
+
+            <button type="submit">Daftar</button>
+            <p>Sudah punya akun?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+        </form>
+    </div>
+</section>
+
+<div id="appContent" hidden>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">✓</span>
+            <h1>TaskMate</h1>
+        </div>
+
+        <div class="header-right">
+            <p>Aplikasi Pengelolaan Tugas Mahasiswa</p>
+            <button class="profile-icon" onclick="showProfile()">
+                ♙
+            </button>
+            <button id="logoutBtn" class="secondary-btn">
+    Logout
+</button>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <span class="welcome-label">STUDENT TASK MANAGEMENT</span>
+                <h2>Halo, Mahasiswa! 👋</h2>
+                <p>Kelola dan pantau semua tugas kuliahmu dengan lebih mudah.</p>
+            </div>
+
+            <div class="date-box">
+                <span>Hari ini</span>
+                <strong id="currentDate">-</strong>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <div class="stat-card total-card">
+                <div class="stat-top">
+                    <span>Total Tugas</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h3 id="totalTasks">0</h3>
+                <p>Semua tugas kuliah</p>
+            </div>
+
+            <div class="stat-card pending-card">
+                <div class="stat-top">
+                    <span>Belum Selesai</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h3 id="pendingTasks">0</h3>
+                <p>Tugas yang perlu dikerjakan</p>
+            </div>
+
+            <div class="stat-card completed-card">
+                <div class="stat-top">
+                    <span>Selesai</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h3 id="completedTasks">0</h3>
+                <p>Tugas yang sudah selesai</p>
+            </div>
+
+            <div class="stat-card deadline-card">
+                <div class="stat-top">
+                    <span>Mendekati Deadline</span>
+                    <span class="stat-icon">▦</span>
+                </div>
+                <h3 id="upcomingTasks">0</h3>
+                <p>Deadline dalam 3 hari</p>
+            </div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="panel progress-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Progress Tugas</h2>
+                    <p>Pantau perkembangan tugas kuliahmu.</p>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <p class="progress-description" id="progressDescription">
+                Belum ada tugas yang diselesaikan.
+            </p>
+        </section>
+
+        <!-- FORM TAMBAH TUGAS -->
+        <section class="panel form-panel" id="formSection">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">Tambah Tugas Baru</h2>
+                    <p>Masukkan informasi tugas kuliahmu.</p>
+                </div>
+                <span class="form-icon">＋</span>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="taskName">Nama Tugas</label>
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Contoh: Laporan Praktikum"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Mata Kuliah</label>
+                        <input
+                            type="text"
+                            id="course"
+                            placeholder="Contoh: Pemrograman Web"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deadline">Deadline</label>
+                        <input type="date" id="deadline" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Keterangan (Opsional)</label>
+                        <textarea
+                            id="description"
+                            rows="3"
+                            placeholder="Tambahkan keterangan tugas..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn" id="submitBtn">
+                        ＋ Simpan Tugas
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelEdit"
+                        hidden
+                    >
+                        Batal
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- DAFTAR TUGAS -->
+        <section class="panel task-panel" id="taskSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Tugas</h2>
+                    <p>Semua tugas yang sudah kamu catat.</p>
+                </div>
+                <span class="task-count" id="taskCount">0 Tugas</span>
+            </div>
+
+            <div class="filter-area">
+                <input
+                    type="search"
+                    id="searchTask"
+                    placeholder="⌕ Cari nama tugas atau mata kuliah..."
+                >
+
+                <select id="filterStatus">
+                    <option value="all">Semua Status</option>
+                    <option value="pending">Belum Selesai</option>
+                    <option value="done">Selesai</option>
+                </select>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <!-- Daftar tugas ditampilkan melalui JavaScript -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 TaskMate. Aplikasi Pengelolaan Tugas Mahasiswa.</p>
+    </footer>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="top">
+            <span>⌂</span>
+            <small>Beranda</small>
+        </a>
+
+        <a href="#taskSection" class="nav-item" data-target="taskSection">
+            <span>☷</span>
+            <small>Tugas</small>
+        </a>
+
+        <a href="#formSection" class="nav-item add-nav" data-target="formSection">
+            <span>＋</span>
+            <small>Tambah</small>
+        </a>
+
+        <a href="#taskSection" class="nav-item" data-target="progress">
+            <span>▥</span>
+            <small>Progress</small>
+        </a>
+
+        <a href="#" class="nav-item" onclick="showProfile(); return false;">
+            <span>♙</span>
+            <small>Profil</small>
+        </a>
+    </nav>
+</div>
+   <script type="module" src="auth.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
